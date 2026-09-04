@@ -1054,8 +1054,20 @@ export default function IpsaHub() {
             <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 16 }}>
               IPSA HUB
             </span>
-            <span style={{ color: SLATE_400, fontSize: 13, marginLeft: 8 }}>
-              © {new Date().getFullYear()} IPSA Student Resource Desk.
+            <span style={{ color: "#475569", fontSize: 13, marginLeft: 8 }}>
+              © {new Date().getFullYear()} IPSA HUB · Owned & developed by{" "}
+              <a
+                href="https://github.com/krishnaashere"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: SLATE_700,
+                  fontWeight: 700,
+                  textDecoration: "none",
+                }}
+              >
+                Krishna Patel ↗
+              </a>
             </span>
           </div>
 
