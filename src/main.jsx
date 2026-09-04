@@ -1478,7 +1478,7 @@ function HomeView({ subjects, goSubjects, openSubject, setView }) {
               justifyContent: "center",
               flexShrink: 0
             }}>
-              <BookOpen size={24} color={TEAL} strokeWidth={2.2} />
+              <FileText size={24} color={TEAL} strokeWidth={2.2} />
             </div>
             <div style={{ flex: 1 }}>
               <h3 style={{
