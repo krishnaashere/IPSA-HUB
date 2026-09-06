@@ -767,32 +767,20 @@ export default function IpsaHub() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 10,
               cursor: "pointer",
               userSelect: "none"
             }}
           >
-            <div style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: TEAL_LIGHT,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: `1px solid ${TEAL_BORDER}`
-            }}>
-              <BookOpen size={22} color={TEAL} strokeWidth={2.4} />
-            </div>
-            <span style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontWeight: 800,
-              fontSize: 21,
-              letterSpacing: "-0.02em",
-              color: SLATE_900
-            }}>
-              IPSA HUB
-            </span>
+            <img
+              src="/ipsa-logo-main-transparent.png"
+              alt="IPSA HUB"
+              style={{
+                height: 38,
+                width: "auto",
+                objectFit: "contain",
+                display: "block"
+              }}
+            />
           </div>
 
           {/* Centered Search — longer, and now the primary way to find a subject */}
@@ -1090,12 +1078,20 @@ export default function IpsaHub() {
           flexWrap: "wrap",
           gap: 20
         }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <BookOpen size={20} color={TEAL} />
-            <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 16 }}>
-              IPSA HUB
-            </span>
-            <span style={{ color: "#475569", fontSize: 13, marginLeft: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            <img
+              src="/ipsa-logo-main-transparent.png"
+              alt="IPSA HUB"
+              onClick={() => { setView("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+              style={{
+                height: 28,
+                width: "auto",
+                objectFit: "contain",
+                display: "block",
+                cursor: "pointer"
+              }}
+            />
+            <span style={{ color: "#475569", fontSize: 13, marginLeft: 2 }}>
               © {new Date().getFullYear()} IPSA HUB · Owned & developed by{" "}
               <a
                 href="https://github.com/krishnaashere"
@@ -1699,358 +1695,59 @@ function HomeView({ subjects, goSubjects, openSubject, setView }) {
   );
 }
 
-// Modern Right-Side Hero Visual (Inspired by Reference Image: Laptop + 4 Floating Resource Cards)
+// Modern Right-Side Hero Visual - Custom Academic Ecosystem Illustration
 function HeroStudyVisual() {
   return (
-    <div style={{
-      position: "relative",
-      zIndex: 1,
-      width: "100%",
-      maxWidth: 520,
-      minHeight: 380,
-      borderRadius: 24,
-      background: "linear-gradient(180deg, #F8FAFA 0%, #EFF4F2 100%)",
-      border: `1px solid ${BORDER_LIGHT}`,
-      boxShadow: "0 20px 40px -10px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      overflow: "hidden",
-      padding: "20px 10px"
-    }}>
-      {/* Background Studio Light Ambient Glow */}
-      <div style={{
-        position: "absolute",
-        top: "15%",
-        left: "20%",
-        width: 300,
-        height: 220,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(14, 116, 101, 0.12) 0%, rgba(255,255,255,0) 70%)",
-        filter: "blur(24px)",
-        pointerEvents: "none"
-      }} />
-
-      {/* Desk Surface Horizon */}
-      <div style={{
-        position: "absolute",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: 110,
-        background: "linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(238, 244, 242, 0.95) 100%)",
-        borderTop: "1px solid rgba(226, 232, 240, 0.8)",
-        zIndex: 0
-      }}>
-        {/* Subtle desk elements: succulent plant on left */}
-        <div style={{ position: "absolute", bottom: 20, left: 24, opacity: 0.85 }}>
-          <svg width="46" height="52" viewBox="0 0 46 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="28" width="26" height="22" rx="4" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="1" />
-            <path d="M12 28 C12 18, 23 10, 23 10 C23 10, 34 18, 34 28 Z" fill="#10B981" />
-            <path d="M16 28 C16 16, 23 14, 23 14 C23 14, 30 16, 30 28 Z" fill="#059669" />
-            <path d="M7 28 C7 20, 16 18, 16 18 C16 18, 22 22, 22 28 Z" fill="#34D399" />
-            <path d="M39 28 C39 20, 30 18, 30 18 C30 18, 24 22, 24 28 Z" fill="#34D399" />
-          </svg>
-        </div>
-
-        {/* Subtle desk elements: notebook & pen on right */}
-        <div style={{ position: "absolute", bottom: 18, right: 28, opacity: 0.85 }}>
-          <svg width="60" height="34" viewBox="0 0 60 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="8" width="46" height="24" rx="3" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
-            <line x1="12" y1="14" x2="38" y2="14" stroke="#E2E8F0" strokeWidth="1.5" />
-            <line x1="12" y1="20" x2="42" y2="20" stroke="#E2E8F0" strokeWidth="1.5" />
-            <line x1="12" y1="26" x2="32" y2="26" stroke="#E2E8F0" strokeWidth="1.5" />
-            {/* Pen */}
-            <rect x="52" y="6" width="3.5" height="26" rx="1.75" transform="rotate(18 52 6)" fill="#475569" />
-          </svg>
-        </div>
-      </div>
-
-      {/* Dotted Circuit Connection Lines */}
-      <svg style={{ position: "absolute", width: "100%", height: "100%", top: 0, left: 0, zIndex: 1, pointerEvents: "none" }} viewBox="0 0 500 380">
-        {/* Top-Left Line (to PYQ) */}
-        <path d="M 90 85 Q 160 85 200 135" fill="none" stroke="#0E7465" strokeWidth="1.8" strokeDasharray="4 5" strokeOpacity="0.45" />
-        <circle cx="90" cy="85" r="3.5" fill="#10B981" />
-        <circle cx="200" cy="135" r="3" fill="#0E7465" opacity="0.6" />
-
-        {/* Bottom-Left Line (to Syllabus) */}
-        <path d="M 90 275 Q 150 275 195 235" fill="none" stroke="#0E7465" strokeWidth="1.8" strokeDasharray="4 5" strokeOpacity="0.45" />
-        <circle cx="90" cy="275" r="3.5" fill="#3B82F6" />
-        <circle cx="195" cy="235" r="3" fill="#0E7465" opacity="0.6" />
-
-        {/* Top-Right Line (to Notes) */}
-        <path d="M 410 95 Q 340 95 300 135" fill="none" stroke="#0E7465" strokeWidth="1.8" strokeDasharray="4 5" strokeOpacity="0.45" />
-        <circle cx="410" cy="95" r="3.5" fill="#8B5CF6" />
-        <circle cx="300" cy="135" r="3" fill="#0E7465" opacity="0.6" />
-
-        {/* Bottom-Right Line (to Video Lectures) */}
-        <path d="M 410 275 Q 350 275 305 235" fill="none" stroke="#0E7465" strokeWidth="1.8" strokeDasharray="4 5" strokeOpacity="0.45" />
-        <circle cx="410" cy="275" r="3.5" fill="#F97316" />
-        <circle cx="305" cy="235" r="3" fill="#0E7465" opacity="0.6" />
-      </svg>
-
-      {/* Floating Card 1: Top-Left -> PYQ (Green Document) */}
-      <div
-        className="animate-float"
-        style={{
-          position: "absolute",
-          top: 48,
-          left: 42,
-          zIndex: 10,
-          width: 58,
-          height: 58,
-          borderRadius: 16,
-          background: "#FFFFFF",
-          border: "1px solid rgba(255, 255, 255, 0.95)",
-          boxShadow: "0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "all 0.25s ease",
-          animationDuration: "4s"
-        }}
-      >
-        <div style={{
-          width: 38,
-          height: 38,
-          borderRadius: 10,
-          background: "#ECFDF5",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center"
-        }}>
-          <FileText size={22} color="#10B981" strokeWidth={2.4} />
-        </div>
-      </div>
-
-      {/* Floating Card 2: Bottom-Left -> Syllabus (Blue Open Book) */}
-      <div
-        className="animate-float"
-        style={{
-          position: "absolute",
-          bottom: 60,
-          left: 42,
-          zIndex: 10,
-          width: 58,
-          height: 58,
-          borderRadius: 16,
-          background: "#FFFFFF",
-          border: "1px solid rgba(255, 255, 255, 0.95)",
-          boxShadow: "0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "all 0.25s ease",
-          animationDuration: "4.5s",
-          animationDelay: "0.5s"
-        }}
-      >
-        <div style={{
-          width: 38,
-          height: 38,
-          borderRadius: 10,
-          background: "#EFF6FF",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center"
-        }}>
-          <BookOpen size={22} color="#3B82F6" strokeWidth={2.4} />
-        </div>
-      </div>
-
-      {/* Floating Card 3: Top-Right -> Notes (Purple Notepad) */}
-      <div
-        className="animate-float"
-        style={{
-          position: "absolute",
-          top: 58,
-          right: 42,
-          zIndex: 10,
-          width: 58,
-          height: 58,
-          borderRadius: 16,
-          background: "#FFFFFF",
-          border: "1px solid rgba(255, 255, 255, 0.95)",
-          boxShadow: "0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "all 0.25s ease",
-          animationDuration: "4.2s",
-          animationDelay: "0.8s"
-        }}
-      >
-        <div style={{
-          width: 38,
-          height: 38,
-          borderRadius: 10,
-          background: "#F5F3FF",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center"
-        }}>
-          <FileCheck size={22} color="#8B5CF6" strokeWidth={2.4} />
-        </div>
-      </div>
-
-      {/* Floating Card 4: Bottom-Right -> Video Lectures (Orange Play) */}
-      <div
-        className="animate-float"
-        style={{
-          position: "absolute",
-          bottom: 60,
-          right: 42,
-          zIndex: 10,
-          width: 58,
-          height: 58,
-          borderRadius: 16,
-          background: "#FFFFFF",
-          border: "1px solid rgba(255, 255, 255, 0.95)",
-          boxShadow: "0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "all 0.25s ease",
-          animationDuration: "3.8s",
-          animationDelay: "1.2s"
-        }}
-      >
-        <div style={{
-          width: 38,
-          height: 38,
-          borderRadius: 10,
-          background: "#FFF7ED",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center"
-        }}>
-          <Play size={20} color="#F97316" fill="#F97316" style={{ marginLeft: 2 }} />
-        </div>
-      </div>
-
-      {/* Center Modern Laptop */}
-      <div style={{
+    <div
+      className="interactive-card"
+      style={{
         position: "relative",
-        zIndex: 5,
+        zIndex: 1,
+        width: "100%",
+        maxWidth: 580,
+        aspectRatio: "4 / 3",
+        borderRadius: 24,
+        background: "linear-gradient(180deg, #F8FAFA 0%, #EFF5F3 100%)",
+        border: `1px solid ${BORDER_LIGHT}`,
+        boxShadow: "0 20px 45px -10px rgba(14, 116, 101, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04)",
+        overflow: "hidden",
         display: "flex",
-        flexDirection: "column",
         alignItems: "center",
-        marginTop: 10
-      }}>
-        {/* Laptop Screen Display */}
-        <div style={{
-          width: 230,
-          height: 152,
-          background: "#0F172A",
-          borderRadius: "12px 12px 0 0",
-          padding: "8px 8px 0 8px",
-          boxShadow: "0 18px 36px -6px rgba(15, 23, 42, 0.28)",
-          position: "relative"
-        }}>
-          {/* Web Camera */}
-          <div style={{
-            position: "absolute",
-            top: 4,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 3.5,
-            height: 3.5,
-            borderRadius: "50%",
-            background: "#475569"
-          }} />
+        justifyContent: "center",
+        padding: 0,
+        transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)"
+      }}
+    >
+      {/* Ambient background studio glow matching brand colors */}
+      <div
+        style={{
+          position: "absolute",
+          top: "10%",
+          right: "15%",
+          width: 320,
+          height: 240,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(14, 116, 101, 0.12) 0%, rgba(255,255,255,0) 70%)",
+          filter: "blur(28px)",
+          pointerEvents: "none"
+        }}
+      />
 
-          {/* Screen Glass Interior */}
-          <div style={{
-            width: "100%",
-            height: 144,
-            borderRadius: "6px 6px 0 0",
-            background: "radial-gradient(circle at 50% 45%, #064E3B 0%, #022C22 60%, #031712 100%)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            position: "relative",
-            overflow: "hidden"
-          }}>
-            {/* Screen glowing mesh */}
-            <div style={{
-              position: "absolute",
-              width: 140,
-              height: 140,
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, rgba(14, 116, 101, 0.1) 50%, transparent 70%)",
-              filter: "blur(14px)"
-            }} />
-
-            {/* IPSA HUB Logo on Screen */}
-            <div style={{
-              position: "relative",
-              zIndex: 2,
-              display: "flex",
-              alignItems: "center",
-              gap: 9
-            }}>
-              {/* Green Book / Cube Icon */}
-              <div style={{
-                width: 32,
-                height: 32,
-                borderRadius: 8,
-                background: "rgba(16, 185, 129, 0.2)",
-                border: "1.5px solid rgba(52, 211, 153, 0.6)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                boxShadow: "0 0 16px rgba(16, 185, 129, 0.5)"
-              }}>
-                <BookOpen size={18} color="#34D399" strokeWidth={2.6} />
-              </div>
-
-              {/* Bold Title */}
-              <span style={{
-                fontFamily: "'Outfit', sans-serif",
-                fontWeight: 800,
-                fontSize: 18,
-                letterSpacing: "-0.02em",
-                color: "#FFFFFF",
-                textShadow: "0 2px 10px rgba(0,0,0,0.5)"
-              }}>
-                IPSA HUB
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Laptop Keyboard Base */}
-        <div style={{
-          width: 274,
-          height: 12,
-          background: "linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%)",
-          borderRadius: "0 0 10px 10px",
+      {/* Main Academic Ecosystem Illustration */}
+      <img
+        src="/ipsa-hero-ecosystem.png"
+        alt="IPSA HUB Academic Learning Ecosystem"
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "block",
+          objectFit: "cover",
+          borderRadius: 24,
           position: "relative",
-          boxShadow: "0 8px 18px rgba(0,0,0,0.18)"
-        }}>
-          {/* Hinge Notch */}
-          <div style={{
-            position: "absolute",
-            top: 0,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 44,
-            height: 3,
-            borderRadius: "0 0 3px 3px",
-            background: "#64748B"
-          }} />
-        </div>
-
-        {/* Laptop Contact Shadow on Desk */}
-        <div style={{
-          width: 250,
-          height: 12,
-          background: "radial-gradient(ellipse, rgba(15, 23, 42, 0.3) 0%, transparent 70%)",
-          marginTop: 2,
-          filter: "blur(4px)"
-        }} />
-      </div>
+          zIndex: 1
+        }}
+        loading="eager"
+      />
     </div>
   );
 }
