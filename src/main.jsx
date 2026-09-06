@@ -1,5 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useNavigate,
+  useLocation,
+  useParams,
+  useSearchParams,
+  Navigate,
+  Link
+} from "react-router-dom";
 
 import {
   Search, BookOpen, GraduationCap, FileText, MessageSquare,
@@ -153,18 +164,30 @@ function CategoryIcon({ category, size = 18, color }) {
 }
 
 // ==========================================
-// Main Component
+// Scroll To Top on Route Change
 // ==========================================
-export default function IpsaHub() {
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
+
+// ==========================================
+// Main App Component
+// ==========================================
+function IpsaHubApp() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [subjects, setSubjects] = useState([]);
   const [resources, setResources] = useState([]);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const [view, setView] = useState("home"); // home | semesters | subjects | resources | requests | about | admin | subjectDetail
-  const [semFilter, setSemFilter] = useState("all");
-  const [query, setQuery] = useState("");
-  const [activeSubjectId, setActiveSubjectId] = useState(null);
+  // Search input in navbar
+  const [navQuery, setNavQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Admin state
@@ -177,45 +200,6 @@ export default function IpsaHub() {
   // Request form state
   const [reqForm, setReqForm] = useState({ name: "", subject: "", type: "Notes", message: "" });
   const [reqSent, setReqSent] = useState(false);
-  const isPopState = useRef(false);
-
-  useEffect(() => {
-    const handlePopState = (event) => {
-      if (event.state?.view) {
-        isPopState.current = true;
-        setView(event.state.view);
-
-        if (event.state.semFilter !== undefined) {
-          setSemFilter(event.state.semFilter);
-        }
-
-        if (event.state.activeSubjectId !== undefined) {
-          setActiveSubjectId(event.state.activeSubjectId);
-        }
-      } else {
-        isPopState.current = true;
-        setView("home");
-      }
-    };
-
-    window.addEventListener("popstate", handlePopState);
-
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
-  }, []);
-
-  useEffect(() => {
-    window.history.replaceState(
-      {
-        view: "home",
-        semFilter: "all",
-        activeSubjectId: null,
-      },
-      "",
-      window.location.href
-    );
-  }, []);
 
 
 
@@ -510,31 +494,17 @@ export default function IpsaHub() {
     setRequests(next);
   };
 
-  // Find active subject from central subjects state by ID
-  const activeSubject = useMemo(() => {
-    if (!activeSubjectId) return null;
-    return subjects.find((s) => s.id === activeSubjectId) || null;
-  }, [subjects, activeSubjectId]);
-
-  const filteredSubjects = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return subjects.filter((s) => {
-      const matchesSem = semFilter === "all" || s.semester === Number(semFilter);
-      const matchesQ = !q || s.name.toLowerCase().includes(q) || (s.full && s.full.toLowerCase().includes(q)) || (s.code && s.code.toLowerCase().includes(q));
-      return matchesSem && matchesQ;
-    });
-  }, [subjects, semFilter, query]);
-
   const goSubjects = (sem) => {
-    setSemFilter(sem !== undefined && sem !== null ? sem : "all");
-    setView("subjects");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (sem !== undefined && sem !== null && sem !== "all") {
+      navigate(`/subjects?sem=${sem}`);
+    } else {
+      navigate("/subjects");
+    }
   };
 
   const openSubject = (s) => {
-    setActiveSubjectId(s.id);
-    setView("subjectDetail");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const slug = s.code || s.id;
+    navigate(`/subjects/${encodeURIComponent(slug)}`);
   };
 
   const submitRequest = async (e) => {
@@ -766,7 +736,7 @@ export default function IpsaHub() {
         }}>
           {/* Logo */}
           <div
-            onClick={() => { setView("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            onClick={() => { navigate("/"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
             style={{
               display: "flex",
               alignItems: "center",
@@ -786,7 +756,7 @@ export default function IpsaHub() {
             />
           </div>
 
-          {/* Centered Search — longer, and now the primary way to find a subject */}
+          {/* Centered Search — navigates to /subjects?q=... */}
           <div className="hide-on-mobile" style={{
             position: "absolute",
             left: "50%",
@@ -802,10 +772,17 @@ export default function IpsaHub() {
               <input
                 type="text"
                 placeholder="Search a subject or code…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                value={navQuery}
+                onChange={(e) => setNavQuery(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") setView("subjects");
+                  if (e.key === "Enter") {
+                    const q = navQuery.trim();
+                    if (q) {
+                      navigate(`/subjects?q=${encodeURIComponent(q)}`);
+                    } else {
+                      navigate("/subjects");
+                    }
+                  }
                 }}
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -839,21 +816,21 @@ export default function IpsaHub() {
           {/* Right side: minimal nav + admin */}
           <div className="hide-on-mobile" style={{ display: "flex", alignItems: "center", gap: 18, marginLeft: "auto" }}>
             {[
-              { id: "home", label: "Home" },
-              { id: "requests", label: "Requests" },
-              { id: "about", label: "About" },
+              { path: "/", label: "Home" },
+              { path: "/requests", label: "Requests" },
+              { path: "/about", label: "About" },
             ].map((item) => (
               <span
-                key={item.id}
-                onClick={() => { setView(item.id); setSemFilter("all"); }}
-                className={`nav-item ${view === item.id ? "active" : ""}`}
+                key={item.path}
+                onClick={() => navigate(item.path)}
+                className={`nav-item ${location.pathname === item.path ? "active" : ""}`}
               >
                 {item.label}
               </span>
             ))}
 
             <button
-              onClick={() => setView("admin")}
+              onClick={() => navigate("/admin")}
               className="primary-btn-hover"
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -909,11 +886,16 @@ export default function IpsaHub() {
               <input
                 type="text"
                 placeholder="Search a subject or code…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                value={navQuery}
+                onChange={(e) => setNavQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
-                    setView("subjects");
+                    const q = navQuery.trim();
+                    if (q) {
+                      navigate(`/subjects?q=${encodeURIComponent(q)}`);
+                    } else {
+                      navigate("/subjects");
+                    }
                     setMobileMenuOpen(false);
                   }
                 }}
@@ -929,15 +911,14 @@ export default function IpsaHub() {
               />
             </div>
             {[
-              { id: "home", label: "Home" },
-              { id: "requests", label: "Requests" },
-              { id: "about", label: "About" },
+              { path: "/", label: "Home" },
+              { path: "/requests", label: "Requests" },
+              { path: "/about", label: "About" },
             ].map((item) => (
               <div
-                key={item.id}
+                key={item.path}
                 onClick={() => {
-                  setView(item.id);
-                  setSemFilter("all");
+                  navigate(item.path);
                   setMobileMenuOpen(false);
                 }}
                 style={{
@@ -946,15 +927,15 @@ export default function IpsaHub() {
                   fontWeight: 600,
                   fontSize: 15,
                   cursor: "pointer",
-                  background: view === item.id ? TEAL_LIGHT : "transparent",
-                  color: view === item.id ? TEAL : SLATE_900
+                  background: location.pathname === item.path ? TEAL_LIGHT : "transparent",
+                  color: location.pathname === item.path ? TEAL : SLATE_900
                 }}
               >
                 {item.label}
               </div>
             ))}
             <button
-              onClick={() => { setView("admin"); setMobileMenuOpen(false); }}
+              onClick={() => { navigate("/admin"); setMobileMenuOpen(false); }}
               style={{
                 marginTop: 8,
                 padding: "12px",
@@ -981,88 +962,94 @@ export default function IpsaHub() {
             <p style={{ fontWeight: 500 }}>Loading IPSA HUB resources...</p>
           </div>
         ) : (
-          <>
-            {view === "home" && (
-              <HomeView
-                subjects={subjects}
-                goSubjects={goSubjects}
-                openSubject={openSubject}
-                setView={setView}
-              />
-            )}
-
-            {view === "semesters" && (
-              <SemestersView
-                subjects={subjects}
-                goSubjects={goSubjects}
-                openSubject={openSubject}
-              />
-            )}
-
-            {view === "subjects" && (
-              <SubjectsCatalogView
-                subjects={filteredSubjects}
-                semFilter={semFilter}
-                setSemFilter={setSemFilter}
-                query={query}
-                setQuery={setQuery}
-                openSubject={openSubject}
-              />
-            )}
-
-            {view === "subjectDetail" && activeSubject && (
-              <SubjectDetailView
-                subject={activeSubject}
-                resources={resources.filter((r) => r.subjectId === activeSubject.id)}
-                onBack={() => setView("subjects")}
-                onOpenRequest={() => {
-                  setReqForm((prev) => ({ ...prev, subject: activeSubject.name }));
-                  setView("requests");
-                }}
-              />
-            )}
-
-            {view === "resources" && (
-              <GlobalResourcesView
-                subjects={subjects}
-                resources={resources}
-                openSubject={openSubject}
-              />
-            )}
-
-            {view === "requests" && (
-              <RequestsPortalView
-                subjects={subjects}
-                reqForm={reqForm}
-                setReqForm={setReqForm}
-                submitRequest={submitRequest}
-                reqSent={reqSent}
-                setReqSent={setReqSent}
-              />
-            )}
-
-            {view === "about" && <AboutDeskView setView={setView} />}
-
-            {view === "admin" && (
-              <AdminDashboardView
-                authed={authed}
-                pwInput={pwInput}
-                setPwInput={setPwInput}
-                setAuthed={setAuthed}
-                subjects={subjects}
-                resources={resources}
-                requests={requests}
-                persistSubjects={persistSubjects}
-                persistResources={persistResources}
-                persistRequests={persistRequests}
-                adminTab={adminTab}
-                setAdminTab={setAdminTab}
-                managingSubjectId={managingSubjectId}
-                setManagingSubjectId={setManagingSubjectId}
-                showToast={showToast}
-              />
-            )}
-          </>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomeView
+                  subjects={subjects}
+                  goSubjects={goSubjects}
+                  openSubject={openSubject}
+                />
+              }
+            />
+            <Route
+              path="/semesters"
+              element={
+                <SemestersView
+                  subjects={subjects}
+                  goSubjects={goSubjects}
+                  openSubject={openSubject}
+                />
+              }
+            />
+            <Route
+              path="/subjects"
+              element={
+                <SubjectsCatalogRoute
+                  subjects={subjects}
+                  openSubject={openSubject}
+                />
+              }
+            />
+            <Route
+              path="/subjects/:subjectId"
+              element={
+                <SubjectDetailRoute
+                  subjects={subjects}
+                  resources={resources}
+                  setReqForm={setReqForm}
+                />
+              }
+            />
+            <Route
+              path="/resources"
+              element={
+                <GlobalResourcesView
+                  subjects={subjects}
+                  resources={resources}
+                  openSubject={openSubject}
+                />
+              }
+            />
+            <Route
+              path="/requests"
+              element={
+                <RequestsPortalRoute
+                  subjects={subjects}
+                  reqForm={reqForm}
+                  setReqForm={setReqForm}
+                  submitRequest={submitRequest}
+                  reqSent={reqSent}
+                  setReqSent={setReqSent}
+                />
+              }
+            />
+            <Route path="/about" element={<AboutDeskView />} />
+            <Route
+              path="/admin"
+              element={
+                <AdminDashboardView
+                  authed={authed}
+                  pwInput={pwInput}
+                  setPwInput={setPwInput}
+                  setAuthed={setAuthed}
+                  subjects={subjects}
+                  resources={resources}
+                  requests={requests}
+                  persistSubjects={persistSubjects}
+                  persistResources={persistResources}
+                  persistRequests={persistRequests}
+                  adminTab={adminTab}
+                  setAdminTab={setAdminTab}
+                  managingSubjectId={managingSubjectId}
+                  setManagingSubjectId={setManagingSubjectId}
+                  showToast={showToast}
+                />
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         )}
       </main>
 
@@ -1085,7 +1072,7 @@ export default function IpsaHub() {
             <img
               src="/ipsa-logo-main-transparent.png"
               alt="IPSA HUB"
-              onClick={() => { setView("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+              onClick={() => { navigate("/"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
               style={{
                 height: 28,
                 width: "auto",
@@ -1112,11 +1099,11 @@ export default function IpsaHub() {
           </div>
 
           <div style={{ display: "flex", gap: 20, fontSize: 13, color: SLATE_500, fontWeight: 500 }}>
-            <span onClick={() => setView("home")} style={{ cursor: "pointer" }}>Home</span>
-            <span onClick={() => setView("subjects")} style={{ cursor: "pointer" }}>Subjects</span>
-            <span onClick={() => setView("resources")} style={{ cursor: "pointer" }}>Resources</span>
-            <span onClick={() => setView("requests")} style={{ cursor: "pointer" }}>Request Material</span>
-            <span onClick={() => setView("admin")} style={{ cursor: "pointer" }}>Admin Portal</span>
+            <span onClick={() => navigate("/")} style={{ cursor: "pointer" }}>Home</span>
+            <span onClick={() => navigate("/subjects")} style={{ cursor: "pointer" }}>Subjects</span>
+            <span onClick={() => navigate("/resources")} style={{ cursor: "pointer" }}>Resources</span>
+            <span onClick={() => navigate("/requests")} style={{ cursor: "pointer" }}>Request Material</span>
+            <span onClick={() => navigate("/admin")} style={{ cursor: "pointer" }}>Admin Portal</span>
           </div>
         </div>
       </footer>
@@ -1125,9 +1112,155 @@ export default function IpsaHub() {
 }
 
 // ==========================================
+// Route Helper Components
+// ==========================================
+function SubjectsCatalogRoute({ subjects, openSubject }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const semParam = searchParams.get("sem");
+  const semFilter = semParam ? (semParam === "all" ? "all" : Number(semParam)) : "all";
+  const query = searchParams.get("q") || "";
+
+  const setSemFilter = (sem) => {
+    const next = new URLSearchParams(searchParams);
+    if (sem === "all") {
+      next.delete("sem");
+    } else {
+      next.set("sem", String(sem));
+    }
+    setSearchParams(next);
+  };
+
+  const setQuery = (q) => {
+    const next = new URLSearchParams(searchParams);
+    if (!q) {
+      next.delete("q");
+    } else {
+      next.set("q", q);
+    }
+    setSearchParams(next);
+  };
+
+  const filteredSubjects = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return subjects.filter((s) => {
+      const matchesSem = semFilter === "all" || s.semester === Number(semFilter);
+      const matchesQ =
+        !q ||
+        (s.name && s.name.toLowerCase().includes(q)) ||
+        (s.full && s.full.toLowerCase().includes(q)) ||
+        (s.code && s.code.toLowerCase().includes(q));
+      return matchesSem && matchesQ;
+    });
+  }, [subjects, semFilter, query]);
+
+  return (
+    <SubjectsCatalogView
+      subjects={filteredSubjects}
+      semFilter={semFilter}
+      setSemFilter={setSemFilter}
+      query={query}
+      setQuery={setQuery}
+      openSubject={openSubject}
+    />
+  );
+}
+
+function SubjectDetailRoute({ subjects, resources, setReqForm }) {
+  const { subjectId } = useParams();
+  const navigate = useNavigate();
+
+  const decodedId = decodeURIComponent(subjectId || "").trim().toLowerCase();
+  const subject = useMemo(() => {
+    return (
+      subjects.find((s) => {
+        const matchId = s.id && String(s.id).toLowerCase() === decodedId;
+        const matchCode = s.code && String(s.code).toLowerCase() === decodedId;
+        return matchId || matchCode;
+      }) || null
+    );
+  }, [subjects, decodedId]);
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/subjects");
+    }
+  };
+
+  const handleOpenRequest = () => {
+    if (subject) {
+      setReqForm((prev) => ({ ...prev, subject: subject.name }));
+    }
+    navigate("/requests");
+  };
+
+  if (!subject) {
+    return (
+      <div style={{ textAlign: "center", padding: "80px 20px" }}>
+        <Folder size={44} color={SLATE_400} style={{ margin: "0 auto 16px" }} />
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: SLATE_900, marginBottom: 8 }}>
+          Subject Not Found
+        </h2>
+        <p style={{ color: SLATE_500, fontSize: 15, marginBottom: 24 }}>
+          Could not find any subject matching "{subjectId}".
+        </p>
+        <button
+          onClick={() => navigate("/subjects")}
+          style={{
+            padding: "10px 22px",
+            borderRadius: 999,
+            background: TEAL,
+            color: "#FFFFFF",
+            border: "none",
+            fontWeight: 600,
+            fontSize: 14,
+            cursor: "pointer"
+          }}
+        >
+          Return to Subjects
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <SubjectDetailView
+      subject={subject}
+      resources={resources.filter((r) => r.subjectId === subject.id)}
+      onBack={handleBack}
+      onOpenRequest={handleOpenRequest}
+    />
+  );
+}
+
+function RequestsPortalRoute({ subjects, reqForm, setReqForm, submitRequest, reqSent, setReqSent }) {
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    const subjParam = searchParams.get("subject");
+    if (subjParam) {
+      setReqForm((prev) => ({ ...prev, subject: subjParam }));
+    }
+  }, [searchParams, setReqForm]);
+
+  return (
+    <RequestsPortalView
+      subjects={subjects}
+      reqForm={reqForm}
+      setReqForm={setReqForm}
+      submitRequest={submitRequest}
+      reqSent={reqSent}
+      setReqSent={setReqSent}
+    />
+  );
+}
+
+// ==========================================
 // 1. HOME VIEW
 // ==========================================
-function HomeView({ subjects, goSubjects, openSubject, setView }) {
+function HomeView({ subjects, goSubjects, openSubject }) {
+  const navigate = useNavigate();
   const sem1Count = subjects.filter((s) => s.semester === 1).length;
   const sem2Count = subjects.filter((s) => s.semester === 2).length;
 
@@ -1550,7 +1683,7 @@ function HomeView({ subjects, goSubjects, openSubject, setView }) {
 
           {/* More Semesters Card */}
           <div
-            onClick={() => setView("semesters")}
+            onClick={() => navigate("/semesters")}
             className="semester-card-hover"
             style={{
               background: "#FFFFFF",
@@ -2798,7 +2931,8 @@ function RequestsPortalView({ subjects, reqForm, setReqForm, submitRequest, reqS
 // ==========================================
 // 7. ABOUT VIEW
 // ==========================================
-function AboutDeskView({ setView }) {
+function AboutDeskView() {
+  const navigate = useNavigate();
   return (
     <div className="animate-fade-in" style={{ padding: "40px 0", maxWidth: 840, margin: "0 auto" }}>
       <div style={{ textAlign: "center", marginBottom: 40 }}>
@@ -2835,7 +2969,7 @@ function AboutDeskView({ setView }) {
 
         <div style={{ display: "flex", gap: 14 }}>
           <button
-            onClick={() => setView("subjects")}
+            onClick={() => navigate("/subjects")}
             className="primary-btn-hover"
             style={{
               padding: "11px 22px",
@@ -2851,7 +2985,7 @@ function AboutDeskView({ setView }) {
             Browse Subjects
           </button>
           <button
-            onClick={() => setView("requests")}
+            onClick={() => navigate("/requests")}
             className="outline-btn-hover"
             style={{
               padding: "11px 22px",
@@ -4221,11 +4355,13 @@ function AdminRequestsSection({ requests, persistRequests }) {
   );
 }
 
+export default function IpsaHub() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <IpsaHubApp />
+    </BrowserRouter>
+  );
+}
+
 createRoot(document.getElementById("root")).render(<IpsaHub />);
-
-
-
-
-
-
-
