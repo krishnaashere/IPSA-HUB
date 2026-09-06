@@ -222,126 +222,129 @@ export default function IpsaHub() {
   // Initial load and clean data migration
   useEffect(() => {
     (async () => {
-      const { data: supabaseSubjects, error: subjectsError } = await supabase
-        .from("subjects")
-        .select("*")
-        .order("id");
+      try {
+        const { data: supabaseSubjects, error: subjectsError } = await supabase
+          .from("subjects")
+          .select("*")
+          .order("id");
 
-      if (subjectsError) {
-        console.error("Supabase subjects load error:", subjectsError);
-      }
+        if (subjectsError) {
+          console.error("Supabase subjects load error:", subjectsError);
+        }
 
-      const { data: supabaseCategories, error: categoriesError } = await supabase
-        .from("subject_categories")
-        .select("*");
+        const { data: supabaseCategories, error: categoriesError } = await supabase
+          .from("subject_categories")
+          .select("*");
 
-      if (categoriesError) {
-        console.error("Supabase categories load error:", categoriesError);
-      }
+        if (categoriesError) {
+          console.error("Supabase categories load error:", categoriesError);
+        }
 
-      let subs = supabaseSubjects || [];
-      const { data: supabaseResources, error: resourcesError } = await supabase
-        .from("resources")
-        .select("*")
-        .order("id");
+        let subs = supabaseSubjects || [];
+        const { data: supabaseResources, error: resourcesError } = await supabase
+          .from("resources")
+          .select("*")
+          .order("id");
 
-      if (resourcesError) {
-        console.error("Supabase resources load error:", resourcesError);
-      }
+        if (resourcesError) {
+          console.error("Supabase resources load error:", resourcesError);
+        }
 
-      let res = (supabaseResources || []).map((r) => ({
-        id: r.id,
-        subjectId: r.subject_id,
-        type:
-          r.category === "pyq"
-            ? "PYQ"
-            : r.category === "syllabus"
-              ? "Syllabus"
-              : r.category === "notes"
-                ? "Notes"
-                : r.category === "video"
-                  ? "Video Lectures"
-                  : r.category,
-        title: r.title,
-        year: r.year_exam_session || "",
-        link: r.url,
-        source: r.source || "",
-        description: r.description || "",
-        verified: r.enabled !== false,
-      }));
+        let res = (supabaseResources || []).map((r) => ({
+          id: r.id,
+          subjectId: r.subject_id,
+          type:
+            r.category === "pyq"
+              ? "PYQ"
+              : r.category === "syllabus"
+                ? "Syllabus"
+                : r.category === "notes"
+                  ? "Notes"
+                  : r.category === "video"
+                    ? "Video Lectures"
+                    : r.category,
+          title: r.title,
+          year: r.year_exam_session || "",
+          link: r.url,
+          source: r.source || "",
+          description: r.description || "",
+          verified: r.enabled !== false,
+        }));
 
-      const { data: supabaseRequests, error: requestsError } = await supabase
-        .from("student_requests")
-        .select("*")
-        .order("created_at", { ascending: false });
+        const { data: supabaseRequests, error: requestsError } = await supabase
+          .from("student_requests")
+          .select("*")
+          .order("created_at", { ascending: false });
 
-      if (requestsError) {
-        console.error("Supabase requests load error:", requestsError);
-      }
+        if (requestsError) {
+          console.error("Supabase requests load error:", requestsError);
+        }
 
-      const reqs = (supabaseRequests || []).map((r) => ({
-        id: r.id,
-        name: r.name || "",
-        subject: r.subject,
-        type: r.type,
-        message: r.message,
-        date: r.created_at,
-        resolved: r.resolved,
-      }));
+        const reqs = (supabaseRequests || []).map((r) => ({
+          id: r.id,
+          name: r.name || "",
+          subject: r.subject,
+          type: r.type,
+          message: r.message,
+          date: r.created_at,
+          resolved: r.resolved,
+        }));
 
-      // Restore frontend display properties for Supabase subjects
-      const seedByCode = Object.fromEntries(
-        SEED_SUBJECTS.map((s) => [s.code, s])
-      );
+        // Restore frontend display properties for Supabase subjects
+        const seedByCode = Object.fromEntries(
+          SEED_SUBJECTS.map((s) => [s.code, s])
+        );
 
-      subs = (subs && subs.length > 0 ? subs : SEED_SUBJECTS).map((s) => {
-        const original = seedByCode[s.code];
+        subs = (subs && subs.length > 0 ? subs : SEED_SUBJECTS).map((s) => {
+          const original = seedByCode[s.code];
 
-        return {
-          ...s,
-          year: s.year || original?.year || 1,
-          full: s.description || original?.full || "",
-          iconType: original?.iconType || "math",
-          color: original?.color || "#3B82F6",
-          bg: original?.bg || "#EFF6FF",
-          border: original?.border || "#DBEAFE",
-          enabledCategories:
-            supabaseCategories
-              ?.filter((c) => c.subject_id === s.id && c.enabled)
-              .map((c) =>
-                c.category === "pyq"
-                  ? "PYQ"
-                  : c.category === "syllabus"
-                    ? "Syllabus"
-                    : c.category === "notes"
-                      ? "Notes"
-                      : "Video Lectures"
-              ) || [...RESOURCE_CATEGORIES],
-        };
-      });
-
-
-      // Filter out old legacy mock seed resources (r1..r9 with fake titles) if present
-      if (Array.isArray(res)) {
-        res = res.filter((r) => {
-          if (!r) return false;
-          // Clean out default mock items
-          const isLegacyMock = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"].includes(r.id) &&
-            (r.title.includes("Complete Handwritten Unit 1-5") || r.title.includes("Previous 5 Years Solved") || r.title.includes("Linear Algebra & Matrices Full"));
-          return !isLegacyMock;
-        }).map((r) => {
-          // Normalize legacy "Video" type to "Video Lectures"
-          const normalizedType = r.type === "Video" ? "Video Lectures" : r.type;
-          return { ...r, type: normalizedType };
+          return {
+            ...s,
+            year: s.year || original?.year || 1,
+            full: s.description || original?.full || "",
+            iconType: original?.iconType || "math",
+            color: original?.color || "#3B82F6",
+            bg: original?.bg || "#EFF6FF",
+            border: original?.border || "#DBEAFE",
+            enabledCategories:
+              supabaseCategories
+                ?.filter((c) => c.subject_id === s.id && c.enabled)
+                .map((c) =>
+                  c.category === "pyq"
+                    ? "PYQ"
+                    : c.category === "syllabus"
+                      ? "Syllabus"
+                      : c.category === "notes"
+                        ? "Notes"
+                        : "Video Lectures"
+                ) || [...RESOURCE_CATEGORIES],
+          };
         });
-      } else {
-        res = [];
-      }
 
-      setSubjects(subs);
-      setResources(res);
-      setRequests(reqs);
-      setLoading(false);
+        // Filter out old legacy mock seed resources (r1..r9 with fake titles) if present
+        if (Array.isArray(res)) {
+          res = res.filter((r) => {
+            if (!r) return false;
+            const isLegacyMock = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"].includes(r.id) &&
+              (r.title.includes("Complete Handwritten Unit 1-5") || r.title.includes("Previous 5 Years Solved") || r.title.includes("Linear Algebra & Matrices Full"));
+            return !isLegacyMock;
+          }).map((r) => {
+            const normalizedType = r.type === "Video" ? "Video Lectures" : r.type;
+            return { ...r, type: normalizedType };
+          });
+        } else {
+          res = [];
+        }
+
+        setSubjects(subs);
+        setResources(res);
+        setRequests(reqs);
+      } catch (err) {
+        console.error("Initial load error, falling back to seed data:", err);
+        setSubjects(SEED_SUBJECTS);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, []);
 
