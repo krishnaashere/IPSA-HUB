@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import {
@@ -177,6 +177,47 @@ export default function IpsaHub() {
   // Request form state
   const [reqForm, setReqForm] = useState({ name: "", subject: "", type: "Notes", message: "" });
   const [reqSent, setReqSent] = useState(false);
+  const isPopState = useRef(false);
+
+  useEffect(() => {
+    const handlePopState = (event) => {
+      if (event.state?.view) {
+        isPopState.current = true;
+        setView(event.state.view);
+
+        if (event.state.semFilter !== undefined) {
+          setSemFilter(event.state.semFilter);
+        }
+
+        if (event.state.activeSubjectId !== undefined) {
+          setActiveSubjectId(event.state.activeSubjectId);
+        }
+      } else {
+        isPopState.current = true;
+        setView("home");
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.history.replaceState(
+      {
+        view: "home",
+        semFilter: "all",
+        activeSubjectId: null,
+      },
+      "",
+      window.location.href
+    );
+  }, []);
+
+
 
   // Initial load and clean data migration
   useEffect(() => {
@@ -1479,6 +1520,7 @@ function HomeView({ subjects, goSubjects, openSubject, setView }) {
               flexShrink: 0
             }}>
               <FileText size={24} color={TEAL} strokeWidth={2.2} />
+
             </div>
             <div style={{ flex: 1 }}>
               <h3 style={{
