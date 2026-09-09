@@ -23,6 +23,11 @@ import {
 
 import { supabase } from "./supabaseClient";
 
+// Icon aliases for component consistency
+const EyeIcon = Eye;
+const DownloadIcon = Download;
+
+
 
 
 // ==========================================
@@ -50,18 +55,21 @@ const RESOURCE_CATEGORIES = ["PYQ", "Syllabus", "Notes", "Video Lectures"];
 
 // Initial seed subjects (central source of truth)
 const SEED_SUBJECTS = [
-  { id: "math1", year: 1, semester: 1, name: "Mathematics-I", full: "Linear Algebra & Calculus", code: "MA-101", iconType: "math", color: "#3B82F6", bg: "#EFF6FF", border: "#DBEAFE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "physics", year: 1, semester: 1, name: "Engineering Physics", full: "Physics for Engineers & Optics", code: "PH-101", iconType: "physics", color: "#EF4444", bg: "#FEF2F2", border: "#FEE2E2", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "bee-elec", year: 1, semester: 1, name: "Basic Electrical Engg.", full: "Basic Electrical & Electronics", code: "EE-101", iconType: "electrical", color: "#F59E0B", bg: "#FFFBEB", border: "#FEF3C7", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "pps", year: 1, semester: 1, name: "Programming for Problem Solving", full: "PPS (C Programming & Logic)", code: "CS-101", iconType: "code", color: "#8B5CF6", bg: "#F5F3FF", border: "#EDE9FE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "bce", year: 1, semester: 1, name: "Basic Civil Engineering", full: "Civil & Environmental Engineering", code: "CE-101", iconType: "civil", color: "#F97316", bg: "#FFF7ED", border: "#FFEDD5", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "egved", year: 1, semester: 1, name: "Engineering Graphics (ED)", full: "Engineering Graphics & Design", code: "ME-101", iconType: "graphics", color: "#EC4899", bg: "#FDF2F8", border: "#FCE7F3", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "ac", year: 1, semester: 2, name: "Applied Chemistry", full: "Engineering Chemistry & Materials", code: "CH-102", iconType: "chemistry", color: "#10B981", bg: "#ECFDF5", border: "#D1FAE5", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "calculus", year: 1, semester: 2, name: "Calculus (Mathematics-II)", full: "Advanced Calculus & ODEs", code: "MA-102", iconType: "math", color: "#3B82F6", bg: "#EFF6FF", border: "#DBEAFE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "em", year: 1, semester: 2, name: "Engineering Mechanics", full: "Statics, Dynamics & Mechanics", code: "ME-102", iconType: "mechanics", color: "#06B6D4", bg: "#ECFEFF", border: "#CFFAFE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "english", year: 1, semester: 2, name: "English & Comm. Skills", full: "Professional Communication & Lab", code: "HS-102", iconType: "english", color: "#6366F1", bg: "#EEF2FF", border: "#E0E7FF", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "emf", year: 1, semester: 2, name: "Electromagnetic Fields", full: "Electromagnetic Field Theory", code: "EC-102", iconType: "physics", color: "#EF4444", bg: "#FEF2F2", border: "#FEE2E2", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
-  { id: "omp", year: 1, semester: 2, name: "Org. Management (OMP)", full: "Organizational Management Practices", code: "HM-102", iconType: "civil", color: "#14B8A6", bg: "#F0FDFA", border: "#CCFBF1", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  // Semester 1
+  { id: "math2", year: 1, semester: 1, name: "Mathematics-II (Calculus)", full: "Differential & Integral Calculus", code: "MA-101", iconType: "math", color: "#3B82F6", bg: "#EFF6FF", border: "#DBEAFE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "bee", year: 1, semester: 1, name: "Basic Electrical Engineering", full: "Basic Electrical Circuits & Machines", code: "EE-101", iconType: "electrical", color: "#F59E0B", bg: "#FFFBEB", border: "#FEF3C7", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "english", year: 1, semester: 1, name: "Communicative English", full: "Professional Communication & English Lab", code: "HS-101", iconType: "english", color: "#6366F1", bg: "#EEF2FF", border: "#E0E7FF", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "em", year: 1, semester: 1, name: "Engineering Mechanics", full: "Statics, Dynamics & Force Systems", code: "ME-101", iconType: "mechanics", color: "#06B6D4", bg: "#ECFEFF", border: "#CFFAFE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "fme", year: 1, semester: 1, name: "Fundamentals of Mechanical Engg.", full: "Thermodynamics, Energy & Manufacturing", code: "ME-102", iconType: "mechanics", color: "#F97316", bg: "#FFF7ED", border: "#FFEDD5", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "ac", year: 1, semester: 1, name: "Applied Chemistry", full: "Engineering Chemistry & Material Science", code: "CH-101", iconType: "chemistry", color: "#10B981", bg: "#ECFDF5", border: "#D1FAE5", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+
+  // Semester 2
+  { id: "omp", year: 1, semester: 2, name: "Optics & Modern Physics", full: "Wave Optics, Lasers & Quantum Physics", code: "PH-102", iconType: "physics", color: "#EF4444", bg: "#FEF2F2", border: "#FEE2E2", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "math1", year: 1, semester: 2, name: "Mathematics-I (Linear Algebra)", full: "Linear Algebra & Differential Equations", code: "MA-102", iconType: "math", color: "#3B82F6", bg: "#EFF6FF", border: "#DBEAFE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "bce", year: 1, semester: 2, name: "Basic Civil Engineering", full: "Surveying, Building Materials & Construction", code: "CE-102", iconType: "civil", color: "#F97316", bg: "#FFF7ED", border: "#FFEDD5", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "bee-elec", year: 1, semester: 2, name: "Basics of Electronics Engineering", full: "Semiconductors, Diodes & Digital Electronics", code: "EC-102", iconType: "electrical", color: "#8B5CF6", bg: "#F5F3FF", border: "#EDE9FE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "egved", year: 1, semester: 2, name: "Engineering Graphics (ED)", full: "Engineering Drawing, CAD & Projection", code: "ME-103", iconType: "graphics", color: "#EC4899", bg: "#FDF2F8", border: "#FCE7F3", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
+  { id: "pps", year: 1, semester: 2, name: "Programming for Problem Solving", full: "PPS (C Programming & Logic)", code: "CS-102", iconType: "code", color: "#8B5CF6", bg: "#F5F3FF", border: "#EDE9FE", enabledCategories: ["PYQ", "Syllabus", "Notes", "Video Lectures"] },
 ];
 
 // Clean initial resources (No fake/mock assumptions)
@@ -69,6 +77,89 @@ const SEED_RESOURCES = [];
 
 function uid() {
   return "res_" + Math.random().toString(36).slice(2, 9) + "_" + Date.now().toString(36).slice(-4);
+}
+
+// Canonical mapping between seed subject slug and Supabase subjects(id) bigint
+const SEED_TO_DB_ID = {
+  math2: 1, // MA-101 (Mathematics-I / Calculus)
+  omp: 2, // PH-101 (Physics / Optics & Modern Physics)
+  bee: 3, // EE-101 (Basic Electrical Engineering)
+  pps: 4, // CS-101 (Programming for Problem Solving)
+  bce: 5, // CE-101 (Basic Civil Engineering)
+  egved: 6, // ME-101 (Engineering Graphics ED)
+  ac: 7, // CH-102 (Applied Chemistry)
+  math1: 8, // MA-102 (Mathematics-I / Linear Algebra)
+  em: 9, // ME-102 (Engineering Mechanics)
+  english: 10, // HS-102 (English & Comm. Skills)
+  fme: 11, // EC-102 (Electromagnetic Fields / FME)
+  "bee-elec": 12, // EE-102 (Basics of Electronics)
+};
+
+// Robust resolver to ensure subject database ID is always a numeric bigint for Postgres
+function resolveSubjectDbId(subjectOrId, allSubjects = []) {
+  if (!subjectOrId && subjectOrId !== 0) return null;
+  if (typeof subjectOrId === "number" && Number.isInteger(subjectOrId)) return subjectOrId;
+  if (typeof subjectOrId === "string" && /^\d+$/.test(subjectOrId.trim())) return parseInt(subjectOrId.trim(), 10);
+
+  if (typeof subjectOrId === "object") {
+    if (typeof subjectOrId.dbId === "number" && Number.isInteger(subjectOrId.dbId)) return subjectOrId.dbId;
+    if (typeof subjectOrId.id === "number" && Number.isInteger(subjectOrId.id)) return subjectOrId.id;
+    if (typeof subjectOrId.id === "string" && /^\d+$/.test(subjectOrId.id.trim())) return parseInt(subjectOrId.id.trim(), 10);
+    if (subjectOrId.id && SEED_TO_DB_ID[subjectOrId.id]) return SEED_TO_DB_ID[subjectOrId.id];
+  }
+
+  const idStr = typeof subjectOrId === "object" ? subjectOrId.id : String(subjectOrId);
+  if (SEED_TO_DB_ID[idStr]) return SEED_TO_DB_ID[idStr];
+
+  if (Array.isArray(allSubjects) && allSubjects.length > 0) {
+    const code = typeof subjectOrId === "object" ? subjectOrId.code : null;
+    const name = typeof subjectOrId === "object" ? subjectOrId.name : null;
+    if (code) {
+      const match = allSubjects.find((s) => s.code && s.code.trim().toLowerCase() === code.trim().toLowerCase());
+      if (match && typeof match.id === "number") return match.id;
+      if (match && typeof match.dbId === "number") return match.dbId;
+    }
+    if (name) {
+      const match = allSubjects.find((s) => s.name && s.name.trim().toLowerCase() === name.trim().toLowerCase());
+      if (match && typeof match.id === "number") return match.id;
+      if (match && typeof match.dbId === "number") return match.dbId;
+    }
+  }
+
+  return null;
+}
+
+
+// File upload helper function
+async function uploadResourceFile(file, subjectId) {
+  try {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${subjectId || 'subj'}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+    const filePath = `materials/${fileName}`;
+
+    const { data, error } = await supabase.storage
+      .from('resources')
+      .upload(filePath, file, { cacheControl: '3600', upsert: true });
+
+    if (!error && data) {
+      const { data: publicUrlData } = supabase.storage
+        .from('resources')
+        .getPublicUrl(filePath);
+      if (publicUrlData && publicUrlData.publicUrl) {
+        return publicUrlData.publicUrl;
+      }
+    }
+  } catch (err) {
+    console.warn("Supabase storage notice:", err);
+  }
+
+  // Fallback to Data URL
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (err) => reject(err);
+    reader.readAsDataURL(file);
+  });
 }
 
 // Storage helpers with fallback to localStorage
@@ -207,6 +298,16 @@ function IpsaHubApp() {
   useEffect(() => {
     (async () => {
       try {
+        // Restore existing user auth session if available
+        try {
+          const { data: sessionData } = await supabase.auth.getSession();
+          if (sessionData?.session?.user) {
+            setAuthed(true);
+          }
+        } catch (authErr) {
+          console.warn("Auth session check notice:", authErr);
+        }
+
         const { data: supabaseSubjects, error: subjectsError } = await supabase
           .from("subjects")
           .select("*")
@@ -234,27 +335,6 @@ function IpsaHubApp() {
           console.error("Supabase resources load error:", resourcesError);
         }
 
-        let res = (supabaseResources || []).map((r) => ({
-          id: r.id,
-          subjectId: r.subject_id,
-          type:
-            r.category === "pyq"
-              ? "PYQ"
-              : r.category === "syllabus"
-                ? "Syllabus"
-                : r.category === "notes"
-                  ? "Notes"
-                  : r.category === "video"
-                    ? "Video Lectures"
-                    : r.category,
-          title: r.title,
-          year: r.year_exam_session || "",
-          link: r.url,
-          source: r.source || "",
-          description: r.description || "",
-          verified: r.enabled !== false,
-        }));
-
         const { data: supabaseRequests, error: requestsError } = await supabase
           .from("student_requests")
           .select("*")
@@ -274,38 +354,64 @@ function IpsaHubApp() {
           resolved: r.resolved,
         }));
 
-        // Restore frontend display properties for Supabase subjects
-        const seedByCode = Object.fromEntries(
-          SEED_SUBJECTS.map((s) => [s.code, s])
-        );
+        // Restore frontend display properties for subjects and link numeric DB IDs
+        subs = SEED_SUBJECTS.map((s) => {
+          const dbId = resolveSubjectDbId(s, supabaseSubjects);
+          const relevantCategories = supabaseCategories?.filter(
+            (c) => (dbId && Number(c.subject_id) === Number(dbId)) || String(c.subject_id) === String(s.id)
+          );
 
-        subs = (subs && subs.length > 0 ? subs : SEED_SUBJECTS).map((s) => {
-          const original = seedByCode[s.code];
+          let enabledCats = [...RESOURCE_CATEGORIES];
+          if (relevantCategories && relevantCategories.length > 0) {
+            enabledCats = relevantCategories
+              .filter((c) => Boolean(c.enabled))
+              .map((c) => {
+                const norm = (c.category || "").toLowerCase();
+                if (norm.includes("pyq")) return "PYQ";
+                if (norm.includes("syllab")) return "Syllabus";
+                if (norm.includes("note")) return "Notes";
+                if (norm.includes("video") || norm.includes("lecture")) return "Video Lectures";
+                return c.category;
+              });
+          }
 
           return {
             ...s,
-            year: s.year || original?.year || 1,
-            full: s.description || original?.full || "",
-            iconType: original?.iconType || "math",
-            color: original?.color || "#3B82F6",
-            bg: original?.bg || "#EFF6FF",
-            border: original?.border || "#DBEAFE",
-            enabledCategories:
-              supabaseCategories
-                ?.filter((c) => c.subject_id === s.id && c.enabled)
-                .map((c) =>
-                  c.category === "pyq"
-                    ? "PYQ"
-                    : c.category === "syllabus"
-                      ? "Syllabus"
-                      : c.category === "notes"
-                        ? "Notes"
-                        : "Video Lectures"
-                ) || [...RESOURCE_CATEGORIES],
+            dbId: dbId || s.id,
+            enabledCategories: enabledCats,
           };
         });
 
-        // Filter out old legacy mock seed resources (r1..r9 with fake titles) if present
+        // Map resources back to frontend subject slugs while retaining dbSubjectId
+        let res = (supabaseResources || []).map((r) => {
+          const matchedSubject = subs.find(
+            (s) => (s.dbId && Number(s.dbId) === Number(r.subject_id)) || resolveSubjectDbId(s) === Number(r.subject_id)
+          );
+          const subjectId = matchedSubject ? matchedSubject.id : String(r.subject_id);
+          return {
+            id: r.id,
+            subjectId,
+            dbSubjectId: r.subject_id,
+            type:
+              r.category === "pyq"
+                ? "PYQ"
+                : r.category === "syllabus"
+                  ? "Syllabus"
+                  : r.category === "notes"
+                    ? "Notes"
+                    : r.category === "video"
+                      ? "Video Lectures"
+                      : r.category,
+            title: r.title,
+            year: r.year_exam_session || "",
+            link: r.url,
+            source: r.source || "",
+            description: r.description || "",
+            verified: r.enabled !== false,
+          };
+        });
+
+        // Filter out old legacy mock seed resources if present
         if (Array.isArray(res)) {
           res = res.filter((r) => {
             if (!r) return false;
@@ -338,16 +444,19 @@ function IpsaHubApp() {
   };
 
   const persistSubjects = async (next) => {
+    setSubjects(next);
+    await saveKey("subjects", next);
+
     try {
-      const currentIds = subjects
-        .filter((s) => typeof s.id === "number")
-        .map((s) => s.id);
+      const currentDbIds = subjects
+        .map((s) => resolveSubjectDbId(s, subjects))
+        .filter((id) => typeof id === "number");
 
-      const nextIds = next
-        .filter((s) => typeof s.id === "number")
-        .map((s) => s.id);
+      const nextDbIds = next
+        .map((s) => resolveSubjectDbId(s, next))
+        .filter((id) => typeof id === "number");
 
-      const idsToDelete = currentIds.filter((id) => !nextIds.includes(id));
+      const idsToDelete = currentDbIds.filter((id) => !nextDbIds.includes(id));
 
       if (idsToDelete.length > 0) {
         const { error } = await supabase
@@ -355,25 +464,26 @@ function IpsaHubApp() {
           .delete()
           .in("id", idsToDelete);
 
-        if (error) throw error;
+        if (error) console.warn("Supabase subject delete warning:", error);
       }
 
       for (const s of next) {
         const subjectData = {
-          semester: s.semester,
-          code: s.code,
+          semester: Number(s.semester) || 1,
+          code: s.code || "",
           name: s.name,
           description: s.description || s.full || null,
         };
-        let subjectId = s.id;
 
-        if (typeof s.id === "number") {
+        const resolvedId = resolveSubjectDbId(s, next);
+
+        if (typeof resolvedId === "number") {
           const { error } = await supabase
             .from("subjects")
             .update(subjectData)
-            .eq("id", s.id);
+            .eq("id", resolvedId);
 
-          if (error) throw error;
+          if (error) console.warn("Supabase subject update warning:", error);
         } else {
           const { data, error } = await supabase
             .from("subjects")
@@ -381,41 +491,25 @@ function IpsaHubApp() {
             .select()
             .single();
 
-          if (error) throw error;
-
-          subjectId = data.id;
-          s.id = data.id;
-        }
-
-        if (typeof s.id === "number") {
-          const { error } = await supabase
-            .from("subjects")
-            .update(subjectData)
-            .eq("id", s.id);
-
-          if (error) throw error;
-        } else {
-          const { data, error } = await supabase
-            .from("subjects")
-            .insert(subjectData)
-            .select()
-            .single();
-
-          if (error) throw error;
-
-          s.id = data.id;
+          if (error) {
+            console.warn("Supabase subject insert warning:", error);
+          } else if (data) {
+            s.dbId = data.id;
+          }
         }
       }
 
-      setSubjects(next);
-      showToast("Subjects saved to Supabase!");
+      showToast("Subjects updated!");
     } catch (error) {
       console.error("Supabase subject save error:", error);
-      showToast("Failed to save subject");
+      showToast("Subjects saved locally");
     }
   };
 
   const persistResources = async (next) => {
+    setResources(next);
+    await saveKey("resources", next);
+
     try {
       // Remove resources that no longer exist in the current list
       const currentIds = resources
@@ -434,24 +528,28 @@ function IpsaHubApp() {
           .delete()
           .in("id", idsToDelete);
 
-        if (error) throw error;
+        if (error) console.warn("Supabase resource delete error:", error);
       }
 
       // Save new/updated resources
       for (const r of next) {
-        const category =
-          r.type === "PYQ"
-            ? "pyq"
-            : r.type === "Syllabus"
-              ? "syllabus"
-              : r.type === "Notes"
-                ? "notes"
-                : r.type === "Video Lectures"
-                  ? "video"
-                  : r.type;
+        const categoryMap = {
+          PYQ: "pyq",
+          Syllabus: "syllabus",
+          Notes: "notes",
+          "Video Lectures": "video",
+          Video: "video"
+        };
+        const category = categoryMap[r.type] || (r.type ? r.type.toLowerCase() : "notes");
+        const resolvedSubjectId = resolveSubjectDbId(r.dbSubjectId || r.subjectId, subjects);
+
+        if (!resolvedSubjectId) {
+          console.warn("Skipping Supabase sync for resource without numeric subject ID:", r);
+          continue;
+        }
 
         const resourceData = {
-          subject_id: r.subjectId,
+          subject_id: resolvedSubjectId,
           category,
           year_exam_session: r.year || null,
           title: r.title,
@@ -467,7 +565,7 @@ function IpsaHubApp() {
             .update(resourceData)
             .eq("id", r.id);
 
-          if (error) throw error;
+          if (error) console.warn("Supabase resource update warning:", error);
         } else {
           const { data, error } = await supabase
             .from("resources")
@@ -475,17 +573,19 @@ function IpsaHubApp() {
             .select()
             .single();
 
-          if (error) throw error;
-
-          r.id = data.id;
+          if (error) {
+            console.warn("Supabase resource insert warning:", error);
+          } else if (data && data.id) {
+            r.id = data.id;
+            r.dbSubjectId = data.subject_id;
+          }
         }
       }
 
-      setResources(next);
-      showToast("Resource saved to Supabase!");
+      showToast("Resource saved successfully!");
     } catch (error) {
       console.error("Supabase resource save error:", error);
-      showToast("Failed to save resource");
+      showToast("Resource saved locally");
     }
   };
 
@@ -828,29 +928,6 @@ function IpsaHubApp() {
                 {item.label}
               </span>
             ))}
-
-            <button
-              onClick={() => navigate("/admin")}
-              className="primary-btn-hover"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: 13.5,
-                fontWeight: 600,
-                padding: "9px 20px",
-                borderRadius: 999,
-                cursor: "pointer",
-                border: "none",
-                background: TEAL,
-                color: "#FFFFFF",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                whiteSpace: "nowrap"
-              }}
-            >
-              <Lock size={13} strokeWidth={2.4} />
-              <span>{authed ? "Admin Portal" : "Login"}</span>
-            </button>
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -934,22 +1011,6 @@ function IpsaHubApp() {
                 {item.label}
               </div>
             ))}
-            <button
-              onClick={() => { navigate("/admin"); setMobileMenuOpen(false); }}
-              style={{
-                marginTop: 8,
-                padding: "12px",
-                borderRadius: 10,
-                background: TEAL,
-                color: "#fff",
-                border: "none",
-                fontWeight: 600,
-                fontSize: 14,
-                cursor: "pointer"
-              }}
-            >
-              {authed ? "Open Admin Portal" : "Login / Admin"}
-            </button>
           </div>
         )}
       </nav>
@@ -2475,103 +2536,305 @@ function SubjectDetailView({ subject, resources, onBack, onOpenRequest }) {
   );
 }
 
-// Student Resource Card Row
+// 1. Create a Helper Function to Convert URLs to Viewable Embed URLs
+const getEmbeddableUrl = (url) => {
+  if (!url) return "";
+
+  // Google Drive Link Conversion
+  if (url.includes("drive.google.com")) {
+    return url.replace(/\/view.*$/, "/preview").replace(/\/edit.*$/, "/preview");
+  }
+
+  // PDF or standard doc/image via Google Docs Embedded Viewer (Handles CORS / Direct PDFs)
+  const cleanUrl = url.split("?")[0].toLowerCase();
+  if (cleanUrl.endsWith(".pdf") || cleanUrl.endsWith(".docx") || cleanUrl.endsWith(".ppt") || cleanUrl.endsWith(".pptx") || cleanUrl.endsWith(".doc")) {
+    return `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+  }
+
+  // Direct raw image/URL fallback
+  return url;
+};
+
+// Modal Document Viewer Component (Render inside page layout)
+function DocumentViewerModal({ documentUrl, title, onClose }) {
+  if (!documentUrl) return null;
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9999,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "rgba(0, 0, 0, 0.7)",
+        padding: 16
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="relative w-full max-w-5xl h-[85vh] bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col"
+        style={{
+          position: "relative",
+          width: "100%",
+          maxWidth: 1024,
+          height: "85vh",
+          background: "#FFFFFF",
+          borderRadius: 16,
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+          overflow: "hidden",
+          display: "flex",
+          flexDirection: "column"
+        }}
+      >
+        {/* Header */}
+        <div
+          className="flex items-center justify-between px-6 py-4 border-b bg-gray-50"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "16px 24px",
+            borderBottom: `1px solid ${BORDER_LIGHT}`,
+            background: "#F9FAFB"
+          }}
+        >
+          <h3 className="font-semibold text-gray-800" style={{ fontSize: 16, fontWeight: 700, color: SLATE_900, margin: 0 }}>
+            {title || "Document Preview"}
+          </h3>
+          <button
+            onClick={onClose}
+            className="p-1.5 text-gray-500 hover:text-gray-800 hover:bg-gray-200 rounded-lg text-sm font-bold"
+            style={{
+              padding: "6px 12px",
+              color: "#6B7280",
+              background: "#F3F4F6",
+              border: "none",
+              borderRadius: 8,
+              fontSize: 13,
+              fontWeight: 700,
+              cursor: "pointer"
+            }}
+          >
+            ✕ Close
+          </button>
+        </div>
+
+        {/* Embedded Viewer Body */}
+        <div className="flex-1 w-full h-full bg-gray-100" style={{ flex: 1, width: "100%", height: "100%", background: "#F3F4F6" }}>
+          <iframe
+            src={documentUrl}
+            className="w-full h-full border-0"
+            title="Document Viewer"
+            allow="autoplay"
+            style={{ width: "100%", height: "100%", border: "none" }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Helper Functions for Downloading Resources
+const handleDownloadResource = async (url, fileName) => {
+  if (!url) return;
+  try {
+    if (url.startsWith('data:')) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName || 'download';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+    const response = await fetch(url);
+    const blob = await response.blob();
+    const blobUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = fileName || 'download';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(blobUrl);
+  } catch (error) {
+    console.error('Download failed:', error);
+    // Fallback: direct download link / open in new tab
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName || 'download';
+    link.target = '_blank';
+    link.rel = 'noopener,noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+};
+
 function StudentResourceCard({ resource }) {
+  // 2. Updated "View" Button Click Handler (Inside Component)
+  const [selectedDocument, setSelectedDocument] = useState(null);
   const isVideo = resource.type === "Video Lectures" || resource.type === "Video";
   const isPYQ = resource.type === "PYQ";
 
+  const handleViewResource = (fileUrl) => {
+    if (!fileUrl) return;
+    if (isVideo) {
+      window.open(fileUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const previewUrl = getEmbeddableUrl(fileUrl);
+    setSelectedDocument(previewUrl);
+  };
+
   return (
-    <div
-      style={{
-        background: "#FFFFFF",
-        border: `1px solid ${BORDER_LIGHT}`,
-        borderRadius: 14,
-        padding: "16px 20px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 16,
-        transition: "all 0.2s ease"
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = TEAL;
-        e.currentTarget.style.transform = "translateX(2px)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = BORDER_LIGHT;
-        e.currentTarget.style.transform = "translateX(0)";
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 14, flex: 1, minWidth: 0 }}>
-        <div style={{
-          width: 42,
-          height: 42,
-          borderRadius: 10,
-          background: isVideo ? "#FEF2F2" : isPYQ ? "#EFF6FF" : "#F8FAFC",
+    <>
+      <div
+        style={{
+          background: "#FFFFFF",
+          border: `1px solid ${BORDER_LIGHT}`,
+          borderRadius: 14,
+          padding: "16px 20px",
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
-          flexShrink: 0
-        }}>
-          <CategoryIcon category={resource.type} size={22} />
-        </div>
-        <div style={{ overflow: "hidden" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            {isPYQ && resource.year && (
-              <span style={{
-                background: "#EFF6FF",
-                color: "#2563EB",
-                fontWeight: 700,
-                fontSize: 11.5,
-                padding: "2px 8px",
-                borderRadius: 6
-              }}>
-                {resource.year}
-              </span>
-            )}
-            <span style={{ fontWeight: 700, fontSize: 15, color: SLATE_900 }}>
-              {resource.title}
-            </span>
-          </div>
-          <div style={{ fontSize: 13, color: SLATE_500, marginTop: 3 }}>
-            <span style={{ fontWeight: 600, color: SLATE_700 }}>{resource.type}</span>
-            {resource.source && ` · Source: ${resource.source}`}
-            {resource.description && ` · ${resource.description}`}
-          </div>
-        </div>
-      </div>
-
-      <a
-        href={resource.link || "#"}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          padding: "9px 16px",
-          borderRadius: 8,
-          background: isVideo ? "#FEF2F2" : TEAL_LIGHT,
-          color: isVideo ? "#DC2626" : TEAL,
-          textDecoration: "none",
-          fontWeight: 700,
-          fontSize: 13,
-          flexShrink: 0
+          justifyContent: "space-between",
+          gap: 16,
+          transition: "all 0.2s ease"
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = TEAL;
+          e.currentTarget.style.transform = "translateX(2px)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = BORDER_LIGHT;
+          e.currentTarget.style.transform = "translateX(0)";
         }}
       >
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flex: 1, minWidth: 0 }}>
+          <div style={{
+            width: 42,
+            height: 42,
+            borderRadius: 10,
+            background: isVideo ? "#FEF2F2" : isPYQ ? "#EFF6FF" : "#F8FAFC",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0
+          }}>
+            <CategoryIcon category={resource.type} size={22} />
+          </div>
+          <div style={{ overflow: "hidden" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              {isPYQ && resource.year && (
+                <span style={{
+                  background: "#EFF6FF",
+                  color: "#2563EB",
+                  fontWeight: 700,
+                  fontSize: 11.5,
+                  padding: "2px 8px",
+                  borderRadius: 6
+                }}>
+                  {resource.year}
+                </span>
+              )}
+              <span style={{ fontWeight: 700, fontSize: 15, color: SLATE_900 }}>
+                {resource.title}
+              </span>
+            </div>
+            <div style={{ fontSize: 13, color: SLATE_500, marginTop: 3 }}>
+              <span style={{ fontWeight: 600, color: SLATE_700 }}>{resource.type}</span>
+              {resource.source && ` · Source: ${resource.source}`}
+              {resource.description && ` · ${resource.description}`}
+            </div>
+          </div>
+        </div>
+
         {isVideo ? (
-          <>
+          <button
+            onClick={() => handleViewResource(resource.url || resource.link)}
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "8px 14px",
+              fontSize: 13,
+              fontWeight: 700,
+              color: "#DC2626",
+              background: "#FEF2F2",
+              border: "1px solid #FEE2E2",
+              borderRadius: 8,
+              cursor: "pointer",
+              flexShrink: 0
+            }}
+          >
             <Play size={14} fill="currentColor" />
-            <span>Watch</span>
-          </>
+            <span>Watch Lecture</span>
+          </button>
         ) : (
-          <>
-            <span>Open Link</span>
-            <ExternalLink size={14} />
-          </>
+          <div className="flex items-center gap-2" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            {/* VIEW BUTTON */}
+            <button
+              onClick={() => handleViewResource(resource.url || resource.link)}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "7px 13px",
+                fontSize: 13,
+                fontWeight: 600,
+                color: "#047857",
+                background: "#ECFDF5",
+                border: "1px solid #A7F3D0",
+                borderRadius: 8,
+                cursor: "pointer",
+                transition: "all 0.15s ease"
+              }}
+            >
+              <EyeIcon className="w-4 h-4" size={15} />
+              <span>View</span>
+            </button>
+
+            {/* DOWNLOAD BUTTON */}
+            <button
+              onClick={() => handleDownloadResource(resource.url || resource.link, resource.title)}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "7px 13px",
+                fontSize: 13,
+                fontWeight: 600,
+                color: "#374151",
+                background: "#F3F4F6",
+                border: "1px solid #E5E7EB",
+                borderRadius: 8,
+                cursor: "pointer",
+                transition: "all 0.15s ease"
+              }}
+            >
+              <DownloadIcon className="w-4 h-4" size={15} />
+              <span>Download</span>
+            </button>
+          </div>
         )}
-      </a>
-    </div>
+      </div>
+
+      {/* 3. Modal Document Viewer Component */}
+      {selectedDocument && (
+        <DocumentViewerModal
+          documentUrl={selectedDocument}
+          title={resource.title}
+          onClose={() => setSelectedDocument(null)}
+        />
+      )}
+    </>
   );
 }
 
@@ -2704,32 +2967,77 @@ function GlobalResourcesView({ subjects, resources, openSubject }) {
                   {r.source && <p style={{ fontSize: 13, color: SLATE_500, marginTop: 2 }}>Source: {r.source}</p>}
                 </div>
 
-                <a
-                  href={r.link || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    padding: "9px 18px",
-                    borderRadius: 999,
-                    background: TEAL,
-                    color: "#fff",
-                    textDecoration: "none",
-                    fontSize: 13,
-                    fontWeight: 700,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    flexShrink: 0
-                  }}
-                >
-                  <span>Open</span>
-                  <ExternalLink size={13} />
-                </a>
+                <div className="flex items-center gap-2" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+                  {/* VIEW BUTTON */}
+                  <button
+                    onClick={() => {
+                      const url = r.url || r.link;
+                      if (!url) return;
+                      if (r.type === "Video Lectures" || r.type === "Video") {
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                        return;
+                      }
+                      const previewUrl = getEmbeddableUrl(url);
+                      setPreviewTitle(r.title);
+                      setSelectedDocument(previewUrl);
+                    }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "7px 13px",
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: "#047857",
+                      background: "#ECFDF5",
+                      border: "1px solid #A7F3D0",
+                      borderRadius: 8,
+                      cursor: "pointer",
+                      transition: "all 0.15s ease"
+                    }}
+                  >
+                    <EyeIcon className="w-4 h-4" size={15} />
+                    <span>View</span>
+                  </button>
+
+                  {/* DOWNLOAD BUTTON */}
+                  <button
+                    onClick={() => handleDownloadResource(r.url || r.link, r.title)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "7px 13px",
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: "#374151",
+                      background: "#F3F4F6",
+                      border: "1px solid #E5E7EB",
+                      borderRadius: 8,
+                      cursor: "pointer",
+                      transition: "all 0.15s ease"
+                    }}
+                  >
+                    <DownloadIcon className="w-4 h-4" size={15} />
+                    <span>Download</span>
+                  </button>
+                </div>
               </div>
             );
           })
         )}
       </div>
+
+      {/* Global Modal Document Viewer Component */}
+      {selectedDocument && (
+        <DocumentViewerModal
+          documentUrl={selectedDocument}
+          title={previewTitle}
+          onClose={() => setSelectedDocument(null)}
+        />
+      )}
     </div>
   );
 }
@@ -3115,7 +3423,7 @@ function AdminDashboardView(props) {
 
   // Find subject currently being managed in "Manage Resources" modal/view
   const subjectUnderManagement = managingSubjectId
-    ? subjects.find((s) => s.id === managingSubjectId)
+    ? subjects.find((s) => s.id === managingSubjectId || (s.dbId && s.dbId === managingSubjectId))
     : null;
 
   return (
@@ -3598,7 +3906,6 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
   const enabledCategories = subject.enabledCategories || RESOURCE_CATEGORIES;
 
   // Toggle Category enable/disable
-  // Toggle Category enable/disable
   const toggleCategory = async (cat) => {
     const isEnabled = enabledCategories.includes(cat);
 
@@ -3606,40 +3913,48 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
       ? enabledCategories.filter((c) => c !== cat)
       : [...enabledCategories, cat];
 
+    // Optimistically update subject in local state and cache
+    const updatedSubjects = subjects.map((s) =>
+      s.id === subject.id || (subject.dbId && s.dbId === subject.dbId)
+        ? { ...s, enabledCategories: next }
+        : s
+    );
+    persistSubjects(updatedSubjects);
+
     const categoryMap = {
       PYQ: "pyq",
       Syllabus: "syllabus",
       Notes: "notes",
       "Video Lectures": "video",
+      Video: "video"
     };
 
-    const { error } = await supabase
-      .from("subject_categories")
-      .upsert(
-        {
-          subject_id: subject.id,
-          category: categoryMap[cat],
-          enabled: !isEnabled,
-        },
-        {
-          onConflict: "subject_id,category",
+    const targetDbId = resolveSubjectDbId(subject, subjects);
+    const categoryKey = categoryMap[cat] || (cat ? cat.toLowerCase().trim() : "notes");
+    const newEnabledState = Boolean(!isEnabled);
+
+    if (targetDbId) {
+      try {
+        const { error } = await supabase
+          .from("subject_categories")
+          .upsert(
+            {
+              subject_id: targetDbId,
+              category: categoryKey,
+              enabled: newEnabledState,
+            },
+            {
+              onConflict: "subject_id,category",
+            }
+          );
+
+        if (error) {
+          console.warn("Supabase category update warning:", error);
         }
-      );
-
-    if (error) {
-      console.error("Supabase category update error:", error);
-      showToast("Failed to save category");
-      return;
+      } catch (err) {
+        console.warn("Category update error:", err);
+      }
     }
-
-    const updatedSubjects = subjects.map((s) =>
-      s.id === subject.id
-        ? { ...s, enabledCategories: next }
-        : s
-    );
-
-
-    persistSubjects(updatedSubjects);
 
     showToast(
       `${cat} ${isEnabled ? "disabled" : "enabled"} for ${subject.name}`
@@ -3649,6 +3964,10 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
   // Form states for adding new items per category
   const [addingCategory, setAddingCategory] = useState(null); // null | "PYQ" | "Syllabus" | "Notes" | "Video Lectures"
   const [editingItem, setEditingItem] = useState(null); // resource object or null
+  const [uploading, setUploading] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState("");
+  const [sourceType, setSourceType] = useState("upload"); // "upload" | "link"
+  const fileInputRef = useRef(null);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -3661,6 +3980,8 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
   const openAddForm = (cat) => {
     setEditingItem(null);
     setAddingCategory(cat);
+    setUploadedFileName("");
+    setSourceType(cat === "Video Lectures" ? "link" : "upload");
     setFormData({
       title: "",
       year: new Date().getFullYear().toString(),
@@ -3673,6 +3994,9 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
   const openEditForm = (item) => {
     setEditingItem(item);
     setAddingCategory(item.type);
+    const isUploaded = item.link && (item.link.startsWith("data:") || item.link.includes("/storage/v1/object/public/"));
+    setUploadedFileName(isUploaded ? "Uploaded Material" : "");
+    setSourceType(item.type === "Video Lectures" || !isUploaded ? "link" : "upload");
     setFormData({
       title: item.title || "",
       year: item.year || "",
@@ -3682,22 +4006,55 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
     });
   };
 
+  const handleFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setUploadedFileName(file.name);
+
+    if (!formData.title.trim()) {
+      const nameWithoutExt = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+      setFormData((prev) => ({ ...prev, title: nameWithoutExt }));
+    }
+
+    try {
+      const fileUrl = await uploadResourceFile(file, subject.id);
+      setFormData((prev) => ({ ...prev, link: fileUrl }));
+    } catch (err) {
+      console.error("Upload error:", err);
+      alert("Failed to process file upload.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const saveResource = (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    if (!formData.title.trim() || !formData.link.trim()) {
-      alert("Title and Link are required.");
+    const cleanTitle = (formData.title || "").trim();
+    const cleanLink = (formData.link || "").trim();
+
+    if (!cleanTitle) {
+      alert("Title is required.");
       return;
     }
+    if (!cleanLink) {
+      alert(sourceType === "link" ? "External link or URL is required." : "Please choose a file to upload or enter a link.");
+      return;
+    }
+
+    const targetDbId = resolveSubjectDbId(subject, subjects);
 
     if (editingItem) {
       // Update existing item
       const updated = resources.map((r) => (r.id === editingItem.id ? {
         ...r,
-        title: formData.title.trim(),
-        year: formData.year.trim(),
-        link: formData.link.trim(),
-        source: formData.source.trim(),
-        description: formData.description.trim()
+        title: cleanTitle,
+        year: (formData.year || "").trim(),
+        link: cleanLink,
+        source: (formData.source || "").trim(),
+        description: (formData.description || "").trim(),
+        dbSubjectId: targetDbId || r.dbSubjectId,
       } : r));
       persistResources(updated);
     } else {
@@ -3705,12 +4062,13 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
       const newItem = {
         id: uid(),
         subjectId: subject.id,
+        dbSubjectId: targetDbId,
         type: addingCategory,
-        title: formData.title.trim(),
-        year: formData.year.trim(),
-        link: formData.link.trim(),
-        source: formData.source.trim(),
-        description: formData.description.trim(),
+        title: cleanTitle,
+        year: (formData.year || "").trim(),
+        link: cleanLink,
+        source: (formData.source || "").trim(),
+        description: (formData.description || "").trim(),
         verified: true
       };
       persistResources([...resources, newItem]);
@@ -3726,7 +4084,9 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
     }
   };
 
-  const subjectResources = resources.filter((r) => r.subjectId === subject.id);
+  const subjectResources = resources.filter(
+    (r) => r.subjectId === subject.id || (subject.dbId && Number(r.subjectId) === Number(subject.dbId)) || (r.dbSubjectId && subject.dbId && Number(r.dbSubjectId) === Number(subject.dbId))
+  );
 
   return (
     <div className="animate-slide-up" style={{
@@ -3771,7 +4131,7 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
             )}
           </div>
           <p style={{ color: SLATE_500, fontSize: 13.5, marginTop: 4 }}>
-            Control category visibility for students and manage files/links belonging strictly to this subject.
+            Control category visibility for students and upload files/links belonging strictly to this subject.
           </p>
         </div>
 
@@ -3892,24 +4252,131 @@ function SubjectResourceManager({ subject, subjects, resources, persistSubjects,
               />
             </div>
 
+            {/* Dynamic Resource Source (File Upload vs External Link) */}
             <div style={{ gridColumn: "1 / -1" }}>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
-                {addingCategory === "Video Lectures" ? "YouTube Video / Playlist URL *" : "Google Drive / PDF / Download URL *"}
-              </label>
-              <input
-                placeholder={addingCategory === "Video Lectures" ? "https://youtube.com/playlist?..." : "https://drive.google.com/..."}
-                value={formData.link}
-                onChange={(e) => setFormData({ ...formData, link: e.target.value })}
-                style={{ width: "100%", padding: "9px 12px", borderRadius: 8, border: `1px solid ${BORDER_LIGHT}`, fontSize: 13.5 }}
-              />
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, flexWrap: "wrap", gap: 8 }}>
+                <label style={{ fontSize: 12, fontWeight: 700, color: SLATE_900 }}>
+                  {addingCategory === "Video Lectures" ? "Video / Playlist URL *" : "Resource Source *"}
+                </label>
+                {addingCategory !== "Video Lectures" && (
+                  <div style={{ display: "inline-flex", background: "#F1F5F9", padding: 3, borderRadius: 8 }}>
+                    <button
+                      type="button"
+                      onClick={() => setSourceType("upload")}
+                      style={{
+                        padding: "5px 12px",
+                        borderRadius: 6,
+                        border: "none",
+                        background: sourceType === "upload" ? "#FFFFFF" : "transparent",
+                        color: sourceType === "upload" ? TEAL : SLATE_500,
+                        fontWeight: sourceType === "upload" ? 700 : 600,
+                        fontSize: 12,
+                        cursor: "pointer",
+                        boxShadow: sourceType === "upload" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"
+                      }}
+                    >
+                      📁 Upload File
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSourceType("link")}
+                      style={{
+                        padding: "5px 12px",
+                        borderRadius: 6,
+                        border: "none",
+                        background: sourceType === "link" ? "#FFFFFF" : "transparent",
+                        color: sourceType === "link" ? TEAL : SLATE_500,
+                        fontWeight: sourceType === "link" ? 700 : 600,
+                        fontSize: 12,
+                        cursor: "pointer",
+                        boxShadow: sourceType === "link" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"
+                      }}
+                    >
+                      🔗 External Link / URL
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {sourceType === "upload" && addingCategory !== "Video Lectures" ? (
+                <div>
+                  <div
+                    onClick={() => fileInputRef.current?.click()}
+                    style={{
+                      border: `2px dashed ${formData.link ? TEAL : "#CBD5E1"}`,
+                      borderRadius: 12,
+                      padding: "20px 16px",
+                      background: formData.link ? TEAL_LIGHT : "#F8FAFC",
+                      textAlign: "center",
+                      cursor: "pointer",
+                      transition: "all 0.2s ease"
+                    }}
+                  >
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.webp"
+                      onChange={handleFileUpload}
+                      style={{ display: "none" }}
+                    />
+                    {uploading ? (
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, color: TEAL }}>
+                        <RefreshCw className="animate-spin" size={20} />
+                        <span style={{ fontSize: 13.5, fontWeight: 700 }}>Processing {uploadedFileName}...</span>
+                      </div>
+                    ) : formData.link ? (
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, color: TEAL }}>
+                        <CheckCircle2 size={22} color={TEAL} />
+                        <div style={{ textAlign: "left" }}>
+                          <div style={{ fontSize: 14, fontWeight: 700 }}>File Ready: {uploadedFileName || "Uploaded Material"}</div>
+                          <div style={{ fontSize: 12, color: SLATE_500 }}>Click to replace file or choose another</div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <FileCheck size={26} color={TEAL} style={{ margin: "0 auto 6px" }} />
+                        <div style={{ fontSize: 14, fontWeight: 700, color: SLATE_900 }}>Click to Select File</div>
+                        <div style={{ fontSize: 12, color: SLATE_500, marginTop: 2 }}>Supports PDF, PPT, Word (.docx), JPG, PNG</div>
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6 }}>
+                    <span style={{ fontSize: 11.5, color: SLATE_500 }}>Uploaded files are hosted via Supabase Storage.</span>
+                    <button
+                      type="button"
+                      onClick={() => setSourceType("link")}
+                      style={{ fontSize: 11.5, color: TEAL, background: "none", border: "none", cursor: "pointer", fontWeight: 600, padding: 0 }}
+                    >
+                      Or paste a Google Drive / Web link instead →
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <input
+                    type="url"
+                    placeholder={
+                      addingCategory === "Video Lectures"
+                        ? "https://youtube.com/playlist?... or https://youtu.be/..."
+                        : "https://drive.google.com/... or direct resource URL"
+                    }
+                    value={formData.link}
+                    onChange={(e) => setFormData({ ...formData, link: e.target.value })}
+                    style={{ width: "100%", padding: "10px 14px", borderRadius: 8, border: `1px solid ${BORDER_LIGHT}`, fontSize: 13.5, boxSizing: "border-box" }}
+                  />
+                  <div style={{ fontSize: 11.5, color: SLATE_500, marginTop: 5 }}>
+                    Enter any valid external link (Google Drive, Dropbox, OneDrive, or web link). No file upload required.
+                  </div>
+                </div>
+              )}
             </div>
 
             <div>
               <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
-                Source / Contributor / Channel (Optional)
+                Source / Contributor / Faculty (Optional)
               </label>
               <input
-                placeholder="e.g. Exam Cell, Faculty, CodeWithHarry"
+                placeholder="e.g. Department Faculty, Exam Cell"
                 value={formData.source}
                 onChange={(e) => setFormData({ ...formData, source: e.target.value })}
                 style={{ width: "100%", padding: "9px 12px", borderRadius: 8, border: `1px solid ${BORDER_LIGHT}`, fontSize: 13.5 }}
@@ -4100,9 +4567,9 @@ function AdminAllResourcesSection({ subjects, resources, persistResources, onMan
   const [search, setSearch] = useState("");
 
   const filtered = resources.filter((r) => {
-    const matchesSub = filterSub === "all" || r.subjectId === filterSub;
+    const matchesSub = filterSub === "all" || r.subjectId === filterSub || (r.dbSubjectId && String(r.dbSubjectId) === String(filterSub));
     const matchesCat = filterCat === "all" || r.type === filterCat;
-    const sub = subjects.find((s) => s.id === r.subjectId);
+    const sub = subjects.find((s) => s.id === r.subjectId || s.dbId === r.subjectId || (r.dbSubjectId && s.dbId === r.dbSubjectId));
     const matchesSearch = !search.trim() ||
       r.title.toLowerCase().includes(search.toLowerCase()) ||
       (sub && sub.name.toLowerCase().includes(search.toLowerCase())) ||
