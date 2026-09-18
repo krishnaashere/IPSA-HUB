@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "./supabaseClient";
+import IPSAHubBot from "./components/IPSAHubBot";
 
 // Icon aliases for component consistency
 const EyeIcon = Eye;
@@ -4827,6 +4828,7 @@ export default function IpsaHub() {
     <BrowserRouter>
       <ScrollToTop />
       <IpsaHubApp />
+      <IPSAHubBot />
     </BrowserRouter>
   );
 }
